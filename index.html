@@ -1,0 +1,180 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Areca Palm | Atmospheric Lab</title>
+    <style>
+        :root {
+            --palm-gold: #d4af37;
+            --fresh-frond: #7eb356;
+            --oxygen-blue: #00b4d8;
+            --lab-white: #ffffff;
+            --terminal-dark: #1b1b1b;
+        }
+
+        body {
+            font-family: 'Helvetica Neue', Helvetica, Arial, sans-serif;
+            background: linear-gradient(180deg, #f0f4f8 0%, #d9e2ec 100%);
+            background-attachment: fixed;
+            color: #243b53;
+            margin: 0;
+            padding: 0;
+            font-size: 19px; /* Extra large for mobile readability */
+        }
+
+        header {
+            background: var(--fresh-frond);
+            color: white;
+            padding: 40px 20px;
+            text-align: center;
+            box-shadow: 0 4px 15px rgba(0,0,0,0.1);
+        }
+
+        header h1 { margin: 0; font-size: 2rem; letter-spacing: -1px; }
+
+        .container {
+            max-width: 650px;
+            margin: 0 auto;
+            padding: 20px;
+        }
+
+        section {
+            background: var(--lab-white);
+            margin-bottom: 35px;
+            padding: 30px;
+            border-radius: 30px;
+            box-shadow: 0 10px 25px rgba(0,0,0,0.05);
+            border-bottom: 6px solid var(--palm-gold);
+        }
+
+        h2 { color: var(--fresh-frond); margin-top: 0; font-size: 1.7rem; }
+
+        /* Sensory Lab Interface */
+        .lab-console {
+            background: #f8fafc;
+            border: 2px solid #cbd5e0;
+            border-radius: 20px;
+            padding: 25px;
+        }
+
+        .button-cluster {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 15px;
+            margin-bottom: 25px;
+        }
+
+        .lab-btn {
+            background: var(--fresh-frond);
+            color: white;
+            border: none;
+            padding: 20px 10px;
+            border-radius: 15px;
+            font-weight: bold;
+            font-size: 1.1rem;
+            cursor: pointer;
+            box-shadow: 0 6px 0 #5d8a3e;
+        }
+
+        .lab-btn:active { transform: translateY(4px); box-shadow: none; }
+
+        .air-readout {
+            background: var(--terminal-dark);
+            color: var(--oxygen-blue);
+            padding: 25px;
+            border-radius: 15px;
+            font-family: 'Consolas', monospace;
+            line-height: 1.4;
+            border: 2px solid #444;
+        }
+
+        .slider-wrap { margin: 30px 0; }
+        input[type=range] { 
+            width: 100%; 
+            accent-color: var(--fresh-frond); 
+            height: 25px; 
+            cursor: pointer;
+        }
+
+        .spec-tag {
+            display: inline-block;
+            background: #e1e8ed;
+            padding: 5px 12px;
+            border-radius: 8px;
+            font-size: 0.85rem;
+            font-weight: bold;
+            margin-bottom: 15px;
+        }
+
+        @media (max-width: 600px) {
+            header h1 { font-size: 1.6rem; }
+            section { padding: 20px; }
+            .button-cluster { grid-template-columns: 1fr; }
+        }
+    </style>
+</head>
+<body>
+
+<header>
+    <h1>🌬️ Areca Atmospheric Station</h1>
+    <p style="margin: 10px 0 0; opacity: 0.9;">Dypsis lutescens Lab</p>
+</header>
+
+<div class="container">
+
+    <section>
+        <span class="spec-tag">Specimen: Butterfly Palm</span>
+        <h2>Biological Data</h2>
+        <p>The <strong>Areca Palm</strong> is unique for its "golden" stems (petioles) and gracefully arching fronds that resemble butterfly wings.</p>
+        <p><strong>Natural Humidifier:</strong> A 6-foot Areca Palm can transpire up to 1 quart of water every 24 hours, significantly increasing room humidity.</p>
+    </section>
+
+    <section>
+        <h2>Cultivation Guide</h2>
+        <p><strong>💧 Soil:</strong> Needs excellent drainage. Root rot is the primary threat to this specimen.</p>
+        <p><strong>☀️ Lighting:</strong> Bright, indirect light. If leaves turn yellow-green, it’s getting too much sun; if they wilt, it’s too dark.</p>
+        <p><strong>🧪 Nutrients:</strong> They are heavy feeders and appreciate a palm-specific fertilizer during the growing season.</p>
+    </section>
+
+    <section id="lab">
+        <h2>🧪 Lab Module: Air Quality</h2>
+        <div class="lab-console">
+            <div class="button-cluster">
+                <button class="lab-btn" onclick="sense('ox')">🔋 Oxygen Rate</button>
+                <button class="lab-btn" onclick="sense('tox')">🚫 Toxin Filter</button>
+            </div>
+
+            <div class="slider-wrap">
+                <label><strong>Transpiration (Humidity Output)</strong></label>
+                <input type="range" id="humid" min="10" max="100" value="65" oninput="sense('water')">
+            </div>
+
+            <div class="air-readout" id="monitor">
+                [SYSTEM READY]<br>
+                AWAITING ATMOSPHERIC DATA...
+            </div>
+        </div>
+    </section>
+
+</div>
+
+<script>
+    function sense(mode) {
+        const mon = document.getElementById('monitor');
+        if(mode === 'ox') {
+            mon.style.color = "#00b4d8";
+            mon.innerHTML = "[O2 SENSOR ACTIVE]<br>> Net Output: 450ml/hr<br>> Status: High Efficiency Photosynthesis detected.";
+        } else if(mode === 'tox') {
+            mon.style.color = "#ffdd00";
+            mon.innerHTML = "[TOXIN SCAN]<br>> Formaldehyde: NEUTRALIZED<br>> Xylene: FILTERED<br>> Air Purity: 98.2%";
+        } else if(mode === 'water') {
+            const h = document.getElementById('humid').value;
+            mon.style.color = "#a5dc86";
+            mon.innerHTML = "[HUMIDITY MODULE]<br>> Transpiration Rate: " + h + "%<br>> Room Moisture Increase: +" + (h/10).toFixed(1) + " g/m³";
+        }
+    }
+</script>
+
+</body>
+</html>
